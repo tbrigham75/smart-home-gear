@@ -130,7 +130,7 @@ NAV = [("Home", "index.html"), ("Categories", "categories/index.html"),
        ("Best Sellers", "best-sellers.html"), ("Budget Picks", "budget-picks.html"),
        ("Blog", "blog/index.html"), ("About", "about.html")]
 
-def head(page_title, meta_desc, canonical_path, jsonld=None, og_image=""):
+def head(page_title, meta_desc, canonical_path, jsonld=None, og_image="", prefix=""):
     canon = f"{BASE}/{canonical_path}" if canonical_path else BASE + "/"
     ld = f'<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
     return f'''<!DOCTYPE html>
@@ -147,7 +147,7 @@ def head(page_title, meta_desc, canonical_path, jsonld=None, og_image=""):
 <meta property="og:url" content="{canon}">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
 <body>'''
 
@@ -163,15 +163,15 @@ def nav_html(prefix=""):
   </div>
 </header>'''
 
-def footer_html():
+def footer_html(prefix=""):
     return f'''<footer class="site-footer">
   <div class="wrap">
     <p class="disclosure">{DISCLOSURE}</p>
-    <p class="foot-links"><a href="index.html">Home</a> · <a href="categories/index.html">Categories</a> · <a href="best-sellers.html">Best Sellers</a> · <a href="budget-picks.html">Budget Picks</a> · <a href="blog/index.html">Blog</a> · <a href="about.html">About</a></p>
+    <p class="foot-links"><a href="{prefix}index.html">Home</a> · <a href="{prefix}categories/index.html">Categories</a> · <a href="{prefix}best-sellers.html">Best Sellers</a> · <a href="{prefix}budget-picks.html">Budget Picks</a> · <a href="{prefix}blog/index.html">Blog</a> · <a href="{prefix}about.html">About</a></p>
     <p class="foot-copy">© {YEAR} {OWNER}. Product names and logos are trademarks of their owners.</p>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="{prefix}assets/site.js"></script>
 </body>
 </html>'''
 
@@ -182,10 +182,10 @@ def page(path, title, desc, body_html, prefix="", jsonld=None):
     out = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:
-        f.write(head(title, desc, path, jsonld))
+        f.write(head(title, desc, path, jsonld, prefix=prefix))
         f.write(nav_html(prefix))
         f.write(body_html)
-        f.write(footer_html())
+        f.write(footer_html(prefix))
     print("wrote", path)
 
 # ---------- homepage ----------
