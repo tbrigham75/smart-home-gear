@@ -1,6 +1,6 @@
 ---
 title: The Sensors I Actually Run in My House
-description: The exact sensors I run in my own home — motion, leak, door, and temperature — all feeding one Home Assistant dashboard. Tested picks, Amazon USA links.
+description: The exact sensors I run in my own home — motion, leak, door, and temperature — all feeding one Home Assistant dashboard. Tested picks, Amazon links.
 date: 2026-12-17
 hero_hue: 190
 ---

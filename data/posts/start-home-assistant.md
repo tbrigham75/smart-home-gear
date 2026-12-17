@@ -1,6 +1,6 @@
 ---
 title: The Home Assistant Starter Kit I Recommend
-description: Three pieces of hardware to start Home Assistant — the Green hub and the radios that make your devices talk. Tested picks with Amazon USA links.
+description: Three pieces of hardware to start Home Assistant — the Green hub and the radios that make your devices talk. Tested picks with Amazon links.
 date: 2026-12-17
 hero_hue: 245
 ---

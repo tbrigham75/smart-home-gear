@@ -151,7 +151,7 @@ def head(page_title, meta_desc, canonical_path, jsonld=None, og_image="", prefix
 <meta property="og:url" content="{canon}">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
-<script>(function(){{try{{var t=localStorage.getItem(String.fromCharCode(115,104,103,45,116,104,101,109,101));if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var t=localStorage.getItem(String.fromCharCode(115,104,103,45,116,104,101,109,101));if(t){{t=(t==='light'?'light-indigo':(t==='dark'?'dark-indigo':t));document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
 <link rel="stylesheet" href="{prefix}assets/style.css?v={STAMP}">
 </head>
 <body>'''
@@ -165,7 +165,19 @@ def nav_html(prefix=""):
     <a class="brand" href="{prefix}index.html"><span class="brand-bolt">⚡</span> Smart Home Gear</a>
     <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
     <nav aria-label="Main"><ul>{"".join(items)}</ul></nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">🌙</button>
+    <div class="theme-picker">
+      <button id="theme-picker-btn" type="button" aria-label="Choose theme" aria-expanded="false" title="Themes">🎨</button>
+      <div class="theme-panel" id="theme-panel" role="group" aria-label="Theme palettes">
+        <h4>Light</h4>
+        <button class="swatch" data-theme="light-indigo" aria-pressed="false"><span class="dot" style="background:#4F46E5"></span>Indigo</button>
+        <button class="swatch" data-theme="light-sand" aria-pressed="false"><span class="dot" style="background:#A63D2E"></span>Sand</button>
+        <button class="swatch" data-theme="light-mint" aria-pressed="false"><span class="dot" style="background:#0E7490"></span>Mint</button>
+        <h4>Dark</h4>
+        <button class="swatch" data-theme="dark-indigo" aria-pressed="false"><span class="dot" style="background:#818CF8"></span>Indigo</button>
+        <button class="swatch" data-theme="dark-ocean" aria-pressed="false"><span class="dot" style="background:#38BDF8"></span>Ocean</button>
+        <button class="swatch" data-theme="dark-ember" aria-pressed="false"><span class="dot" style="background:#FB923C"></span>Ember</button>
+      </div>
+    </div>
   </div>
 </header>'''
 
@@ -204,16 +216,28 @@ def build_home():
     body = f'''<main>
 <section class="hero">
   <div class="wrap hero-inner">
-    <p class="hero-kicker">Tested. Trusted. USA links only.</p>
+    <p class="hero-kicker">Tested at home. Picked for real setups.</p>
     <h1 class="hero-title">Smart Home Gear</h1>
     <p class="hero-sub">The gear I actually run at home — sensors, lights, plugs, hubs, and climate — picked for a real Home Assistant setup, not a spec sheet.</p>
     <div class="hero-cta">
       <a class="cta cta-big" href="#featured">Shop the Picks&ensp;&rarr;</a>
       <a class="cta cta-ghost" href="#categories">Browse Categories</a>
     </div>
+    <ul class="hero-stats">
+      <li><span class="stat-num">{len(PRODUCTS)}</span><span class="stat-label">tested picks</span></li>
+      <li><span class="stat-num">{len(CATS)}</span><span class="stat-label">categories</span></li>
+      <li><span class="stat-num">{len(top)}</span><span class="stat-label">top picks this month</span></li>
+    </ul>
     <p class="hero-disclosure">{DISCLOSURE}</p>
   </div>
 </section>
+<section class="section" style="padding:0 0 8px"><div class="wrap">
+  <div class="trust">
+    <div class="trust-item"><strong>Tested at home</strong><span>Every pick runs in a real house, not a lab bench.</span></div>
+    <div class="trust-item"><strong>ASIN printed on every card</strong><span>Links rotate; product IDs don't. You can always find it.</span></div>
+    <div class="trust-item"><strong>One tap to buy</strong><span>Direct product links on Amazon. No maze, no detours.</span></div>
+  </div>
+</div></section>
 <section class="section" id="featured">
   <div class="wrap">
     <h2 class="section-title"><span class="tick"></span>Featured Products</h2>
@@ -237,7 +261,7 @@ def build_home():
 </section>
 </main>'''
     page("index.html", "Smart Home Gear — Tested Amazon Picks for Home Assistant & Whole-Home Automation",
-         "Tested smart home gear for Home Assistant: lights, smart plugs, sensors, humidifiers, cameras, and hubs. Every pick verified on Amazon USA with working affiliate links.",
+         "Tested smart home gear for Home Assistant: lights, smart plugs, sensors, humidifiers, cameras, and hubs. Every pick verified on Amazon with working links.",
          body, "", jsonld)
 
 # ---------- category pages ----------
@@ -259,12 +283,12 @@ def build_categories():
 <section class="page-hero cat-hero" style="--h:{c["hue"]}"><div class="wrap">
   <p class="cat-hero-glyph">{c["emoji"]}</p>
   <h1>{c["name"]}</h1>
-  <p class="page-sub">{len(prods)} tested pick{"s" if len(prods) != 1 else ""} for your smart home. Every link goes to Amazon USA.</p>
+  <p class="page-sub">{len(prods)} tested pick{"s" if len(prods) != 1 else ""} for your smart home. Every link goes straight to Amazon.</p>
 </div></section>
 <section class="section"><div class="wrap">{grid(prods)}</div></section>
 </main>'''
         page(f"categories/{c['id']}.html", f"Best {c['name']} — Tested Smart Home Gear Picks",
-             f"Tested {c['name'].lower()} picks for your smart home, verified on Amazon USA. Part of the Smart Home Gear gear list.",
+             f"Tested {c['name'].lower()} picks for your smart home, verified on Amazon. Part of the Smart Home Gear gear list.",
              body, "../")
 
 # ---------- curated pages ----------
@@ -273,23 +297,23 @@ def build_curated():
     body = f'''<main>
 <section class="page-hero"><div class="wrap">
   <h1>Top Picks This Month</h1>
-  <p class="page-sub">The gear that earns a spot right now. Tested in a real house, linked to Amazon USA.</p>
+  <p class="page-sub">The gear that earns a spot right now. Tested in a real house, linked straight to Amazon.</p>
 </div></section>
 <section class="section"><div class="wrap">{grid(bs)}</div></section>
 </main>'''
     page("best-sellers.html", "Top Smart Home Gear Picks This Month — Tested & Trusted",
-         "This month's top smart home gear picks: sensors, lights, plugs, and climate gear tested at home and verified on Amazon USA.",
+         "This month's top smart home gear picks: sensors, lights, plugs, and climate gear tested at home and verified on Amazon.",
          body, "")
     bg = [p for p in PRODUCTS if p.get("budget")]
     body = f'''<main>
 <section class="page-hero"><div class="wrap">
   <h1>Budget Picks</h1>
-  <p class="page-sub">Smart home gear that does the job without the price tag. Still tested, still linked to Amazon USA.</p>
+  <p class="page-sub">Smart home gear that does the job without the price tag. Still tested, still linked straight to Amazon.</p>
 </div></section>
 <section class="section"><div class="wrap">{grid(bg)}</div></section>
 </main>'''
     page("budget-picks.html", "Budget Smart Home Gear Picks — Cheap Gear That Works",
-         "Budget smart home gear picks under the big-box markup: sensors, plugs, and bulbs that work with Home Assistant. Verified on Amazon USA.",
+         "Budget smart home gear picks under the big-box markup: sensors, plugs, and bulbs that work with Home Assistant. Verified on Amazon.",
          body, "")
 
 # ---------- about ----------
@@ -301,12 +325,12 @@ def build_about():
 </div></section>
 <section class="section prose"><div class="wrap">
   <p>[TOM TO FILL — short bio. Suggested shape: army to IT infrastructure, 20+ years, now runs a whole-home Home Assistant setup in Colorado. Recommends only tested and trusted gear.]</p>
-  <p>Every product on this site is something I run or have tested at home. If it is on the list, there is an Amazon USA link behind it and an ASIN printed under the card, so you can always find the product even if a link rotates.</p>
+  <p>Every product on this site is something I run or have tested at home. If it is on the list, there is an Amazon link behind it and an ASIN printed under the card, so you can always find the product even if a link rotates.</p>
   <p class="disclosure-box">{DISCLOSURE}</p>
 </div></section>
 </main>'''
     page("about.html", "About Smart Home Gear — Tested & Trusted Picks",
-         "About the Smart Home Gear gear list: who tests the picks and why every product is verified on Amazon USA.",
+         "About the Smart Home Gear gear list: who tests the picks and why every product is verified on Amazon.",
          body, "")
 
 # ---------- blog ----------

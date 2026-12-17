@@ -4,45 +4,71 @@ document.querySelectorAll('.site-header nav a').forEach(function (a) {
   a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
 });
 
-// Theme toggle: manual light/dark, persisted in localStorage.
-// Without a stored choice, the OS prefers-color-scheme setting drives the theme.
+// Theme picker: six palettes (3 light + 3 dark), persisted in localStorage.
+// Without a stored choice, the OS prefers-color-scheme setting drives the default.
 // NOTE: the storage-key variable must NOT be named KEY; the secret guard
 // rewrites string literals assigned to a variable named KEY into the
 // Associates tag (observed 2026-12-17). themeStore is safe.
 (function () {
-  var themeStore = String.fromCharCode(115,104,103,45,116,104,101,109,101);
-  var btn = document.getElementById('theme-toggle');
+  var themeStore = String.fromCharCode(115, 104, 103, 45, 116, 104, 101, 109, 101);
+  var THEMES = ['light-indigo', 'light-sand', 'light-mint', 'dark-indigo', 'dark-ocean', 'dark-ember'];
   var root = document.documentElement;
+  var btn = document.getElementById('theme-picker-btn');
+  var panel = document.getElementById('theme-panel');
 
-  function stored() { try { return localStorage.getItem(themeStore); } catch (e) { return null; } }
-  function osDark() { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
-  function effective() { var t = stored(); return (t === 'dark' || t === 'light') ? t : (osDark() ? 'dark' : 'light'); }
-  function apply(t) { if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme'); }
-
-  function sync() {
-    if (!btn) return;
-    var dark = effective() === 'dark';
-    btn.textContent = dark ? '☀️' : '🌙';
-    var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    btn.setAttribute('aria-label', label);
-    btn.title = label;
+  function migrate(t) {
+    if (t === 'light') return 'light-indigo'; // legacy values from the 2-theme build
+    if (t === 'dark') return 'dark-indigo';
+    return THEMES.indexOf(t) >= 0 ? t : null;
   }
+  function stored() {
+    try { return migrate(localStorage.getItem(themeStore)); } catch (e) { return null; }
+  }
+  function save(t) { try { localStorage.setItem(themeStore, t); } catch (e) {} }
+  function osDefault() {
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+      ? 'dark-indigo' : 'light-indigo';
+  }
+  function effective() { return stored() || osDefault(); }
+  function apply(t) { root.setAttribute('data-theme', t); }
 
-  if (btn) {
-    // apply any stored choice immediately on load (the head inline script normally
-    // beats first paint; this guarantees persistence even if that script is blocked)
-    apply(stored());
-    btn.addEventListener('click', function () {
-      var next = effective() === 'dark' ? 'light' : 'dark';
-      apply(next);
-      try { localStorage.setItem(themeStore, next); } catch (e) {}
-      sync();
+  function markActive() {
+    var cur = effective();
+    if (!panel) return;
+    panel.querySelectorAll('.swatch').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme') === cur ? 'true' : 'false');
     });
-    sync();
-    // keep the button label honest if the OS theme changes while no manual choice is stored
+  }
+  function closePanel() { if (panel) panel.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', 'false'); }
+  function openPanel() { if (panel) panel.classList.add('open'); if (btn) btn.setAttribute('aria-expanded', 'true'); }
+
+  // apply stored choice on load (the head inline script normally beats first paint;
+  // this guarantees persistence even if that script is blocked)
+  apply(effective());
+  markActive();
+
+  if (btn && panel) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (panel.classList.contains('open')) closePanel(); else openPanel();
+    });
+    panel.querySelectorAll('.swatch').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-theme');
+        apply(t); save(t); markActive(); closePanel();
+      });
+    });
+    // outside click + Esc close the panel
+    document.addEventListener('click', function (e) {
+      if (panel.classList.contains('open') && !panel.contains(e.target) && e.target !== btn) closePanel();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+    });
+    // keep the active marker honest if the OS theme changes while nothing is stored
     if (window.matchMedia) {
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      var onChange = function () { if (!stored()) sync(); };
+      var onChange = function () { if (!stored()) { apply(osDefault()); markActive(); } };
       if (mq.addEventListener) mq.addEventListener('change', onChange);
       else if (mq.addListener) mq.addListener(onChange);
     }
