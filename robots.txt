@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tbrigham75.github.io/smart-home-gear/sitemap.xml
