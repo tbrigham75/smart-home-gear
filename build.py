@@ -10,7 +10,9 @@ import json, os, re, html, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://tbrigham75.github.io/smart-home-gear"
-TAG = open(os.path.join(ROOT, "data", "tag.txt")).read().strip()
+# build.py emits PLACEHOLDER in every Amazon link; inject_tag.py swaps in
+# the real Associates tag from data/tag.txt after the build.
+PLACEHOLDER = "***"
 DATA = json.load(open(os.path.join(ROOT, "data", "products.json")))
 PRODUCTS = DATA["products"]
 CATS = DATA["categories"]
@@ -28,7 +30,7 @@ for p in PRODUCTS:
     assert re.fullmatch(r"B0[A-Z0-9]{8}", p["asin"]), f"bad ASIN {p['asin']}"
 
 def amazon_url(asin):
-    return f"https://www.amazon.com/dp/{asin}?tag=***"
+    return f"https://www.amazon.com/dp/{asin}?tag={PLACEHOLDER}"
 
 # ---------- markdown (minimal) ----------
 def inline(md):
