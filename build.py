@@ -147,6 +147,7 @@ def head(page_title, meta_desc, canonical_path, jsonld=None, og_image="", prefix
 <meta property="og:url" content="{canon}">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
+<script>(function(){{try{{var t=localStorage.getItem('shg-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
 <body>'''
@@ -160,6 +161,7 @@ def nav_html(prefix=""):
     <a class="brand" href="{prefix}index.html"><span class="brand-bolt">⚡</span> Smart Home Gear</a>
     <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
     <nav aria-label="Main"><ul>{"".join(items)}</ul></nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">🌙</button>
   </div>
 </header>'''
 

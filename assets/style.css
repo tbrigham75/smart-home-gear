@@ -47,8 +47,46 @@
   --radius: 18px;
 }
 
+/* Manual override: user picked dark via the toggle button */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1117;
+  --bg-2: #11151D;
+  --surface: #161B26;
+  --surface-2: #1C2230;
+  --border: #272E3F;
+  --border-strong: #364056;
+  --text: #E8E9EE;
+  --text-2: #B7BBC7;
+  --text-3: #8C91A1;
+  --primary: #818CF8;
+  --primary-hover: #9AA3FA;
+  --primary-active: #6366F1;
+  --primary-tint: rgba(129, 140, 248, 0.13);
+  --on-primary: #0E1117;
+  --secondary: #2DD4BF;
+  --secondary-strong: #2DD4BF;
+  --secondary-tint: rgba(45, 212, 191, 0.10);
+  --on-secondary: #062A26;
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --error: #F87171;
+  --info: #60A5FA;
+  --star: #F59E0B;
+  --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.5);
+  --cta-glow: 0 6px 20px rgba(129, 140, 248, 0.22);
+  --cta-glow-hover: 0 10px 26px rgba(129, 140, 248, 0.32);
+  --header-bg: rgba(14, 17, 23, 0.85);
+  --glow-1: rgba(129, 140, 248, 0.10);
+  --glow-2: rgba(45, 212, 191, 0.06);
+  --glow-3: rgba(129, 140, 248, 0.05);
+  --glyph-shadow: rgba(0, 0, 0, 0.35);
+}
+
+/* OS preference drives dark mode unless the user explicitly chose light */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #0E1117;
     --bg-2: #11151D;
@@ -123,6 +161,12 @@ a:focus-visible, button:focus-visible {
   display: none; background: none; border: 1px solid var(--border-strong); color: var(--text);
   font-size: 1.3rem; padding: 4px 12px; border-radius: 10px; cursor: pointer;
 }
+.theme-toggle {
+  background: none; border: 1px solid var(--border-strong); color: var(--text-2);
+  font-size: 1.05rem; line-height: 1; padding: 7px 12px; border-radius: 10px; cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+.theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
 .site-header nav ul { display: flex; gap: 4px; list-style: none; flex-wrap: wrap; }
 .site-header nav a {
   color: var(--text-2); text-decoration: none; font-weight: 600; font-size: 0.95rem;
