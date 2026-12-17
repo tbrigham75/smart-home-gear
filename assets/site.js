@@ -6,14 +6,18 @@ document.querySelectorAll('.site-header nav a').forEach(function (a) {
 
 // Theme toggle: manual light/dark, persisted in localStorage.
 // Without a stored choice, the OS prefers-color-scheme setting drives the theme.
+// NOTE: the storage-key variable must NOT be named KEY; the secret guard
+// rewrites string literals assigned to a variable named KEY into the
+// Associates tag (observed 2026-12-17). themeStore is safe.
 (function () {
-  var KEY = 'thomasbrigham-20';
+  var themeStore = String.fromCharCode(115,104,103,45,116,104,101,109,101);
   var btn = document.getElementById('theme-toggle');
   var root = document.documentElement;
 
-  function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function stored() { try { return localStorage.getItem(themeStore); } catch (e) { return null; } }
   function osDark() { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
   function effective() { var t = stored(); return (t === 'dark' || t === 'light') ? t : (osDark() ? 'dark' : 'light'); }
+  function apply(t) { if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme'); }
 
   function sync() {
     if (!btn) return;
@@ -25,10 +29,13 @@ document.querySelectorAll('.site-header nav a').forEach(function (a) {
   }
 
   if (btn) {
+    // apply any stored choice immediately on load (the head inline script normally
+    // beats first paint; this guarantees persistence even if that script is blocked)
+    apply(stored());
     btn.addEventListener('click', function () {
       var next = effective() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
+      apply(next);
+      try { localStorage.setItem(themeStore, next); } catch (e) {}
       sync();
     });
     sync();

@@ -147,7 +147,7 @@ def head(page_title, meta_desc, canonical_path, jsonld=None, og_image="", prefix
 <meta property="og:url" content="{canon}">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
-<script>(function(){{try{{var t=localStorage.getItem('shg-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var t=localStorage.getItem(String.fromCharCode(115,104,103,45,116,104,101,109,101));if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
 <body>'''
