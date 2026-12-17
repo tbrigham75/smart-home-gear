@@ -96,8 +96,10 @@ def product_card(p, prefix=""):
     cat = CAT_BY_ID[p["category"]]
     url = amazon_url(p["asin"])
     if p.get("image"):
+        # eager loading on purpose: lazy="lazy" never fires in some embedded webviews
+        # and headless chromium (intersection never intersects); images are small and cached
         media = (f'<div class="card-media"><img src="{html.escape(p["image"])}" alt="{html.escape(p["name"])}" '
-                 f'loading="lazy" onerror="this.parentElement.classList.add(\'media-fallback\')"></div>')
+                 f'onerror="this.parentElement.classList.add(\'media-fallback\')"></div>')
     else:
         media = f'<div class="card-media media-fallback" style="--h:{cat["hue"]}"><span class="glyph">{cat["emoji"]}</span></div>'
     price = f'<div class="price">{html.escape(p["price_range"])}</div>' if p.get("price_range") else ""
