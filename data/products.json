@@ -1,41 +1,341 @@
 {
   "store_id": "thomasbrigham-20",
   "categories": [
-    {"id": "lights", "name": "Lights", "emoji": "💡", "hue": 45},
-    {"id": "smart-plugs", "name": "Smart Plugs", "emoji": "🔌", "hue": 95},
-    {"id": "sensors", "name": "Sensors", "emoji": "📡", "hue": 190},
-    {"id": "humidifiers", "name": "Humidifiers", "emoji": "💧", "hue": 215},
-    {"id": "cameras", "name": "Cameras", "emoji": "📷", "hue": 270},
-    {"id": "climate", "name": "Climate", "emoji": "🌡️", "hue": 15},
-    {"id": "switches", "name": "Switches & Relays", "emoji": "🎛️", "hue": 320},
-    {"id": "hubs", "name": "Hubs & Radios", "emoji": "📻", "hue": 245}
+    {
+      "id": "lights",
+      "name": "Lights",
+      "emoji": "💡",
+      "hue": 45
+    },
+    {
+      "id": "smart-plugs",
+      "name": "Smart Plugs",
+      "emoji": "🔌",
+      "hue": 95
+    },
+    {
+      "id": "sensors",
+      "name": "Sensors",
+      "emoji": "📡",
+      "hue": 190
+    },
+    {
+      "id": "humidifiers",
+      "name": "Humidifiers",
+      "emoji": "💧",
+      "hue": 215
+    },
+    {
+      "id": "cameras",
+      "name": "Cameras",
+      "emoji": "📷",
+      "hue": 270
+    },
+    {
+      "id": "climate",
+      "name": "Climate",
+      "emoji": "🌡️",
+      "hue": 15
+    },
+    {
+      "id": "switches",
+      "name": "Switches & Relays",
+      "emoji": "🎛️",
+      "hue": 320
+    },
+    {
+      "id": "hubs",
+      "name": "Hubs & Radios",
+      "emoji": "📻",
+      "hue": 245
+    }
   ],
   "products": [
-    {"id": "ha-green", "name": "Home Assistant Green", "asin": "B0CXVKSG19", "category": "hubs", "blurb": "The official Home Assistant hub. Runs Home Assistant OS out of the box — no server, no Docker, no command line.", "featured": true, "best_seller": false, "budget": false, "image": ""},
-    {"id": "ha-connect-zbt-1", "name": "Home Assistant Connect ZBT-1", "asin": "B0DY84BB96", "category": "hubs", "blurb": "The official Home Assistant USB radio. Pairs Zigbee devices so they show up in your dashboard.", "featured": true, "best_seller": false, "budget": false, "image": ""},
-    {"id": "sonoff-zbdongle-e", "name": "SONOFF ZBDongle-E", "asin": "B0FNLP58JS", "category": "hubs", "blurb": "Third-party Zigbee 3.0 stick that does the same job as the official radio. Works with Home Assistant, Zigbee2MQTT, and ZHA.", "featured": true, "best_seller": false, "budget": false, "image": ""},
-    {"id": "sonoff-dongle-lmg21", "name": "SONOFF Dongle-LMG21", "asin": "B0G2LTBM1M", "category": "hubs", "blurb": "USB radio that adds Zigbee 3.0 and Thread to a Home Assistant host.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "brostrend-axe3000", "name": "BrosTrend AXE3000 WiFi 6E Adapter", "asin": "B0F6MY7H62", "category": "hubs", "blurb": "WiFi 6E tri-band USB adapter for Linux. Needs kernel 5.18 or newer.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "sonoff-senseguard", "name": "SONOFF SenseGuard SNZB-03PR2", "asin": "B0H2HXRNB7", "category": "sensors", "blurb": "Battery-powered motion sensor with a light sensor. Tells Home Assistant whether a room is occupied and whether it is bright enough to need light.", "featured": false, "best_seller": true, "budget": false, "image": ""},
-    {"id": "thirdreal-tilt", "name": "THIRDREALITY Zigbee Tilt Sensor", "asin": "B0CZP2CJXF", "category": "sensors", "blurb": "Tilt sensor that straps to a garage-door opener rail. Tells Home Assistant whether the door is open.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "xfox-door-window", "name": "XFox Tuya Door/Window Sensor 2-Pack", "asin": "B0FHPF41J9", "category": "sensors", "blurb": "Tuya-compatible door and window contacts. Two per pack, battery powered.", "featured": false, "best_seller": false, "budget": true, "image": ""},
-    {"id": "yolink-leak-kit", "name": "YoLink Leak Detection Starter Kit", "asin": "B084WYB8PM", "category": "sensors", "blurb": "Water leak sensors on a LoRa network that reaches through walls and across property. Hub plus four sensors.", "featured": false, "best_seller": true, "budget": false, "image": ""},
-    {"id": "yolink-temp-3pack", "name": "YoLink LoRa Thermometer 3-Pack", "asin": "B0DQKWDCW4", "category": "sensors", "blurb": "Three LoRa temperature probes for freezers, fridges, and rooms. Hub required.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "yolink-freezer-kit", "name": "YoLink Freezer Temperature Kit", "asin": "B0F245LWS1", "category": "sensors", "blurb": "Freezer and fridge temperature monitoring: three probes, one hub, LoRa range.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "goveeh5104-2pack", "name": "GoveeLife H5104 Hygrometer 2-Pack", "asin": "B0CBQF6L2H", "category": "sensors", "blurb": "Bluetooth thermometer and hygrometer. Two-pack, battery powered.", "featured": false, "best_seller": false, "budget": true, "image": ""},
-    {"id": "tuya-hygro-4pack", "name": "WiFi Tuya Hygrometer/Thermometer 4-Pack", "asin": "B0B99Q69JZ", "category": "sensors", "blurb": "WiFi temperature and humidity monitors. Four-pack, app control.", "featured": false, "best_seller": true, "budget": true, "image": ""},
-    {"id": "goveehumidifier", "name": "GoveeLife 6L Cool-Mist Humidifier", "asin": "B0DCJZHRKM", "category": "humidifiers", "blurb": "6-liter cool-mist humidifier with app control.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "cinnado-d1", "name": "Cinnado D1 2K Indoor Camera", "asin": "B0CBBT5RMP", "category": "cameras", "blurb": "2K indoor camera with two-way audio.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "sensi-lite", "name": "Sensi Lite Smart Thermostat", "asin": "B0BXZ6KXGG", "category": "climate", "blurb": "WiFi smart thermostat for heating and cooling.", "featured": false, "best_seller": true, "budget": false, "image": ""},
-    {"id": "euhomy-cooler", "name": "EUHOMY 80QT Portable Cooler", "asin": "B0CV4SLYJM", "category": "climate", "blurb": "80-quart portable refrigerator/freezer cooler.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "cinoton-eave", "name": "CINOTON Permanent Eave Lights 150ft", "asin": "B0DB5Y33M9", "category": "lights", "blurb": "Permanent eave lighting, 150 ft, RGBW with IC control.", "featured": false, "best_seller": true, "budget": false, "image": ""},
-    {"id": "sinley-eave", "name": "SINLEY Eave Lights 200ft", "asin": "B0DF66K5KM", "category": "lights", "blurb": "Permanent eave lighting, 200 ft, RGBIC.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "govee-rgbic-strip", "name": "Govee RGBIC Strip Light 16.4ft", "asin": "B0991Q94KP", "category": "lights", "blurb": "Addressable RGBIC strip light, 16.4 ft, app and voice control.", "featured": false, "best_seller": true, "budget": false, "image": ""},
-    {"id": "kasa-bulb", "name": "Kasa Full-Color Dimmable Bulb", "asin": "B08TB8Z5HF", "category": "lights", "blurb": "Full-color smart bulb that dims.", "featured": false, "best_seller": true, "budget": true, "image": ""},
-    {"id": "bnlink-plug", "name": "BN-LINK Heavy-Duty WiFi Plug", "asin": "B07CX5KLXN", "category": "smart-plugs", "blurb": "Heavy-duty WiFi smart plug for high-draw appliances.", "featured": false, "best_seller": false, "budget": true, "image": ""},
-    {"id": "uyodm-socket", "name": "UYODM Lamp-Socket Cam Power 2-Pack", "asin": "B0DCFPYR9C", "category": "smart-plugs", "blurb": "E26 lamp-socket power adapters for Wyze cameras. Two-pack.", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "sonoff-mini-zbd", "name": "SONOFF MINI-ZBD Dry Contact Relay", "asin": "B0GXZWRZXX", "category": "switches", "blurb": "Tiny relay that goes between a doorbell or any switch and Home Assistant. Keeps the physical switch working.", "featured": false, "best_seller": true, "budget": false, "image": ""},
-    {"id": "amazonieserc-4ch", "name": "AmazonDieseRC 4-Channel WiFi Switch", "asin": "B0CML65L2Q", "category": "switches", "blurb": "4-channel WiFi switch module for DC loads (5/12/24/36V).", "featured": false, "best_seller": false, "budget": false, "image": ""},
-    {"id": "ghome-fan-switch", "name": "GHome Ceiling Fan + Dimmer Switch", "asin": "B0D14DKHPM", "category": "switches", "blurb": "WiFi switch for ceiling fan speed and light dimming.", "featured": false, "best_seller": false, "budget": false, "image": ""}
+    {
+      "id": "ha-green",
+      "name": "Home Assistant Green",
+      "asin": "B0CXVKSG19",
+      "category": "hubs",
+      "blurb": "The official Home Assistant hub. Runs Home Assistant OS out of the box — no server, no Docker, no command line.",
+      "featured": true,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/ha-green.jpg"
+    },
+    {
+      "id": "ha-connect-zbt-1",
+      "name": "Home Assistant Connect ZBT-1",
+      "asin": "B0DY84BB96",
+      "category": "hubs",
+      "blurb": "The official Home Assistant USB radio. Pairs Zigbee devices so they show up in your dashboard.",
+      "featured": true,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/ha-connect-zbt-1.jpg"
+    },
+    {
+      "id": "sonoff-zbdongle-e",
+      "name": "SONOFF ZBDongle-E",
+      "asin": "B0FNLP58JS",
+      "category": "hubs",
+      "blurb": "Third-party Zigbee 3.0 stick that does the same job as the official radio. Works with Home Assistant, Zigbee2MQTT, and ZHA.",
+      "featured": true,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/sonoff-zbdongle-e.jpg"
+    },
+    {
+      "id": "sonoff-dongle-lmg21",
+      "name": "SONOFF Dongle-LMG21",
+      "asin": "B0G2LTBM1M",
+      "category": "hubs",
+      "blurb": "USB radio that adds Zigbee 3.0 and Thread to a Home Assistant host.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/sonoff-dongle-lmg21.jpg"
+    },
+    {
+      "id": "brostrend-axe3000",
+      "name": "BrosTrend AXE3000 WiFi 6E Adapter",
+      "asin": "B0F6MY7H62",
+      "category": "hubs",
+      "blurb": "WiFi 6E tri-band USB adapter for Linux. Needs kernel 5.18 or newer.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/brostrend-axe3000.jpg"
+    },
+    {
+      "id": "sonoff-senseguard",
+      "name": "SONOFF SenseGuard SNZB-03PR2",
+      "asin": "B0H2HXRNB7",
+      "category": "sensors",
+      "blurb": "Battery-powered motion sensor with a light sensor. Tells Home Assistant whether a room is occupied and whether it is bright enough to need light.",
+      "featured": false,
+      "best_seller": true,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/sonoff-senseguard.jpg"
+    },
+    {
+      "id": "thirdreal-tilt",
+      "name": "THIRDREALITY Zigbee Tilt Sensor",
+      "asin": "B0CZP2CJXF",
+      "category": "sensors",
+      "blurb": "Tilt sensor that straps to a garage-door opener rail. Tells Home Assistant whether the door is open.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/thirdreal-tilt.jpg"
+    },
+    {
+      "id": "xfox-door-window",
+      "name": "XFox Tuya Door/Window Sensor 2-Pack",
+      "asin": "B0FHPF41J9",
+      "category": "sensors",
+      "blurb": "Tuya-compatible door and window contacts. Two per pack, battery powered.",
+      "featured": false,
+      "best_seller": false,
+      "budget": true,
+      "image": "/smart-home-gear/assets/img/xfox-door-window.jpg"
+    },
+    {
+      "id": "yolink-leak-kit",
+      "name": "YoLink Leak Detection Starter Kit",
+      "asin": "B084WYB8PM",
+      "category": "sensors",
+      "blurb": "Water leak sensors on a LoRa network that reaches through walls and across property. Hub plus four sensors.",
+      "featured": false,
+      "best_seller": true,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/yolink-leak-kit.jpg"
+    },
+    {
+      "id": "yolink-temp-3pack",
+      "name": "YoLink LoRa Thermometer 3-Pack",
+      "asin": "B0DQKWDCW4",
+      "category": "sensors",
+      "blurb": "Three LoRa temperature probes for freezers, fridges, and rooms. Hub required.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/yolink-temp-3pack.jpg"
+    },
+    {
+      "id": "yolink-freezer-kit",
+      "name": "YoLink Freezer Temperature Kit",
+      "asin": "B0F245LWS1",
+      "category": "sensors",
+      "blurb": "Freezer and fridge temperature monitoring: three probes, one hub, LoRa range.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/yolink-freezer-kit.jpg"
+    },
+    {
+      "id": "goveeh5104-2pack",
+      "name": "GoveeLife H5104 Hygrometer 2-Pack",
+      "asin": "B0CBQF6L2H",
+      "category": "sensors",
+      "blurb": "Bluetooth thermometer and hygrometer. Two-pack, battery powered.",
+      "featured": false,
+      "best_seller": false,
+      "budget": true,
+      "image": "/smart-home-gear/assets/img/goveeh5104-2pack.jpg"
+    },
+    {
+      "id": "tuya-hygro-4pack",
+      "name": "WiFi Tuya Hygrometer/Thermometer 4-Pack",
+      "asin": "B0B99Q69JZ",
+      "category": "sensors",
+      "blurb": "WiFi temperature and humidity monitors. Four-pack, app control.",
+      "featured": false,
+      "best_seller": true,
+      "budget": true,
+      "image": "/smart-home-gear/assets/img/tuya-hygro-4pack.jpg"
+    },
+    {
+      "id": "goveehumidifier",
+      "name": "GoveeLife 6L Cool-Mist Humidifier",
+      "asin": "B0DCJZHRKM",
+      "category": "humidifiers",
+      "blurb": "6-liter cool-mist humidifier with app control.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/goveehumidifier.jpg"
+    },
+    {
+      "id": "cinnado-d1",
+      "name": "Cinnado D1 2K Indoor Camera",
+      "asin": "B0CBBT5RMP",
+      "category": "cameras",
+      "blurb": "2K indoor camera with two-way audio.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/cinnado-d1.jpg"
+    },
+    {
+      "id": "sensi-lite",
+      "name": "Sensi Lite Smart Thermostat",
+      "asin": "B0BXZ6KXGG",
+      "category": "climate",
+      "blurb": "WiFi smart thermostat for heating and cooling.",
+      "featured": false,
+      "best_seller": true,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/sensi-lite.jpg"
+    },
+    {
+      "id": "euhomy-cooler",
+      "name": "EUHOMY 80QT Portable Cooler",
+      "asin": "B0CV4SLYJM",
+      "category": "climate",
+      "blurb": "80-quart portable refrigerator/freezer cooler.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/euhomy-cooler.jpg"
+    },
+    {
+      "id": "cinoton-eave",
+      "name": "CINOTON Permanent Eave Lights 150ft",
+      "asin": "B0DB5Y33M9",
+      "category": "lights",
+      "blurb": "Permanent eave lighting, 150 ft, RGBW with IC control.",
+      "featured": false,
+      "best_seller": true,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/cinoton-eave.jpg"
+    },
+    {
+      "id": "sinley-eave",
+      "name": "SINLEY Eave Lights 200ft",
+      "asin": "B0DF66K5KM",
+      "category": "lights",
+      "blurb": "Permanent eave lighting, 200 ft, RGBIC.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/sinley-eave.jpg"
+    },
+    {
+      "id": "govee-rgbic-strip",
+      "name": "Govee RGBIC Strip Light 16.4ft",
+      "asin": "B0991Q94KP",
+      "category": "lights",
+      "blurb": "Addressable RGBIC strip light, 16.4 ft, app and voice control.",
+      "featured": false,
+      "best_seller": true,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/govee-rgbic-strip.jpg"
+    },
+    {
+      "id": "kasa-bulb",
+      "name": "Kasa Full-Color Dimmable Bulb",
+      "asin": "B08TB8Z5HF",
+      "category": "lights",
+      "blurb": "Full-color smart bulb that dims.",
+      "featured": false,
+      "best_seller": true,
+      "budget": true,
+      "image": "/smart-home-gear/assets/img/kasa-bulb.jpg"
+    },
+    {
+      "id": "bnlink-plug",
+      "name": "BN-LINK Heavy-Duty WiFi Plug",
+      "asin": "B07CX5KLXN",
+      "category": "smart-plugs",
+      "blurb": "Heavy-duty WiFi smart plug for high-draw appliances.",
+      "featured": false,
+      "best_seller": false,
+      "budget": true,
+      "image": "/smart-home-gear/assets/img/bnlink-plug.jpg"
+    },
+    {
+      "id": "uyodm-socket",
+      "name": "UYODM Lamp-Socket Cam Power 2-Pack",
+      "asin": "B0DCFPYR9C",
+      "category": "smart-plugs",
+      "blurb": "E26 lamp-socket power adapters for Wyze cameras. Two-pack.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/uyodm-socket.jpg"
+    },
+    {
+      "id": "sonoff-mini-zbd",
+      "name": "SONOFF MINI-ZBD Dry Contact Relay",
+      "asin": "B0GXZWRZXX",
+      "category": "switches",
+      "blurb": "Tiny relay that goes between a doorbell or any switch and Home Assistant. Keeps the physical switch working.",
+      "featured": false,
+      "best_seller": true,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/sonoff-mini-zbd.jpg"
+    },
+    {
+      "id": "amazonieserc-4ch",
+      "name": "AmazonDieseRC 4-Channel WiFi Switch",
+      "asin": "B0CML65L2Q",
+      "category": "switches",
+      "blurb": "4-channel WiFi switch module for DC loads (5/12/24/36V).",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/amazonieserc-4ch.jpg"
+    },
+    {
+      "id": "ghome-fan-switch",
+      "name": "GHome Ceiling Fan + Dimmer Switch",
+      "asin": "B0D14DKHPM",
+      "category": "switches",
+      "blurb": "WiFi switch for ceiling fan speed and light dimming.",
+      "featured": false,
+      "best_seller": false,
+      "budget": false,
+      "image": "/smart-home-gear/assets/img/ghome-fan-switch.jpg"
+    }
   ]
 }

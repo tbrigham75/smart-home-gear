@@ -7,6 +7,8 @@ Everything under the repo root (except data/, build.py, assets source) is
 generated output. Do not hand-edit generated files.
 """
 import json, os, re, html, datetime
+import datetime
+STAMP = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://tbrigham75.github.io/smart-home-gear"
@@ -148,7 +150,7 @@ def head(page_title, meta_desc, canonical_path, jsonld=None, og_image="", prefix
 <meta name="twitter:card" content="summary_large_image">
 {ld}
 <script>(function(){{try{{var t=localStorage.getItem(String.fromCharCode(115,104,103,45,116,104,101,109,101));if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={STAMP}">
 </head>
 <body>'''
 
@@ -173,7 +175,7 @@ def footer_html(prefix=""):
     <p class="foot-copy">© {YEAR} {OWNER}. Product names and logos are trademarks of their owners.</p>
   </div>
 </footer>
-<script src="{prefix}assets/site.js"></script>
+<script src="{prefix}assets/site.js?v={STAMP}"></script>
 </body>
 </html>'''
 

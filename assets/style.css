@@ -6,22 +6,22 @@
 
 :root {
   color-scheme: light;
-  /* neutrals (warm, tinted toward brand) */
-  --bg: #F8F7F4;
-  --bg-2: #F2F0EA;
+  /* neutrals (cool, indigo-tinted — the page reads as tinted paper, not white) */
+  --bg: #EBEDF7;
+  --bg-2: #E0E3F1;
   --surface: #FFFFFF;
-  --surface-2: #FAF9F5;
-  --border: #E7E4DB;
-  --border-strong: #D8D4C8;
+  --surface-2: #F3F4FC;
+  --border: #D8DCEC;
+  --border-strong: #C2C7DF;
   /* text */
-  --text: #1C1B22;
-  --text-2: #4A4954;
-  --text-3: #6C6B76;
+  --text: #181A29;
+  --text-2: #43465A;
+  --text-3: #60637A;
   /* primary accent (indigo) */
   --primary: #4F46E5;
   --primary-hover: #4338CA;
   --primary-active: #3730A3;
-  --primary-tint: #EEF0FE;
+  --primary-tint: #E3E4FB;
   --on-primary: #FFFFFF;
   /* secondary accent (teal) */
   --secondary: #14B8A6;
@@ -35,11 +35,11 @@
   --info: #1D4ED8;
   --star: #D97706;
   /* effects */
-  --shadow-sm: 0 4px 18px rgba(28, 27, 34, 0.07);
-  --shadow-md: 0 14px 34px rgba(28, 27, 34, 0.13);
+  --shadow-sm: 0 4px 18px rgba(24, 26, 41, 0.08);
+  --shadow-md: 0 14px 34px rgba(24, 26, 41, 0.14);
   --cta-glow: 0 6px 20px rgba(79, 70, 229, 0.28);
   --cta-glow-hover: 0 10px 26px rgba(79, 70, 229, 0.38);
-  --header-bg: rgba(248, 247, 244, 0.85);
+  --header-bg: rgba(235, 237, 247, 0.85);
   --glow-1: rgba(79, 70, 229, 0.09);
   --glow-2: rgba(20, 184, 166, 0.07);
   --glow-3: rgba(79, 70, 229, 0.05);
