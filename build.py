@@ -116,7 +116,6 @@ def product_card(p, prefix=""):
     <p class="blurb">{html.escape(p["blurb"])}</p>
     {price}
     <a class="cta" href="{url}" rel="nofollow sponsored noopener" target="_blank">View on Amazon&ensp;&rarr;</a>
-    <p class="asin-note">ASIN: {p["asin"]}</p>
   </div>
 </article>'''
 
@@ -329,7 +328,7 @@ def build_about():
 </div></section>
 <section class="section prose"><div class="wrap">
   <p>I spent twenty-plus years in IT infrastructure. Army first, then civilian networks: VMware, Active Directory, OpenShift. The work is the same work anywhere — make it reliable, make it recoverable, make it boring.</p>
-  <p>This house is where it lands. Colorado, whole-home Home Assistant: lights, locks, sensors, thermostat, the woodshop on the same network. Every product on this list is something I run or have tested at home. If it is on the list, there is an Amazon link behind it and an ASIN printed under the card, so you can always find the product even if a link rotates.</p>
+  <p>This house is where it lands. Colorado, whole-home Home Assistant: lights, locks, sensors, thermostat, the woodshop on the same network. Every product on this list is something I run or have tested at home. If it is on the list, there is an Amazon link behind it — one click, straight to the product page.</p>
 </div></section>
 </main>'''
     page("about.html", "About Smart Home Gear — Tested & Trusted Picks",

@@ -320,7 +320,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
 .blurb { color: var(--text-2); font-size: 0.93rem; flex: 1; }
 .price { font-weight: 800; color: var(--secondary-strong); font-size: 1.18rem; letter-spacing: -0.01em; }
 .card .cta { text-align: center; margin-top: 4px; }
-.asin-note { font-size: 0.72rem; color: var(--text-3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
 /* ================= 8. CATEGORY TILES ================= */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
