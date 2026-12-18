@@ -4,6 +4,24 @@ document.querySelectorAll('.site-header nav a').forEach(function (a) {
   a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
 });
 
+// Categories dropdown in the top nav: click to open; outside click, Esc,
+// tapping a category link, or the hamburger toggling all close it.
+(function () {
+  var wrap = document.querySelector('.nav-drop-wrap');
+  if (!wrap) return;
+  var btn = wrap.querySelector('.nav-drop-btn');
+  var menu = wrap.querySelector('.nav-drop');
+  function isOpen() { return wrap.classList.contains('open'); }
+  function close() { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  function open() { wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); isOpen() ? close() : open(); });
+  document.addEventListener('click', function (e) { if (isOpen() && !wrap.contains(e.target)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+  var burger = document.querySelector('.nav-toggle');
+  if (burger) burger.addEventListener('click', close);
+})();
+
 // Theme picker: six palettes (3 light + 3 dark), persisted in localStorage.
 // Without a stored choice, the site default is light-indigo (fixed, for all
 // first-time visitors — matches the majority light-mode audience and Amazon's

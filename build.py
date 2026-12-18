@@ -159,7 +159,18 @@ def head(page_title, meta_desc, canonical_path, jsonld=None, og_image="", prefix
 def nav_html(prefix=""):
     items = []
     for label, href in NAV:
-        items.append(f'<li><a href="{prefix}{href}">{label}</a></li>')
+        if label == "Categories":
+            cat_links = "".join(
+                f'<li><a href="{prefix}categories/{c["id"]}.html">{c["emoji"]} {c["name"]}</a></li>'
+                for c in CATS)
+            items.append(
+                '<li class="nav-drop-wrap">'
+                '<button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">'
+                f'Categories <span class="nav-caret" aria-hidden="true">▾</span></button>'
+                f'<ul class="nav-drop"><li><a class="nav-drop-all" href="{prefix}categories/index.html">All Categories →</a></li>{cat_links}</ul>'
+                '</li>')
+        else:
+            items.append(f'<li><a href="{prefix}{href}">{label}</a></li>')
     return f'''<header class="site-header">
   <div class="wrap nav-wrap">
     <a class="brand" href="{prefix}index.html"><span class="brand-bolt">⚡</span> Smart Home Gear</a>
