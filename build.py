@@ -328,9 +328,8 @@ def build_about():
   <p class="page-sub">Who picks the gear, and why you should trust the list.</p>
 </div></section>
 <section class="section prose"><div class="wrap">
-  <p>[TOM TO FILL — short bio. Suggested shape: army to IT infrastructure, 20+ years, now runs a whole-home Home Assistant setup in Colorado. Recommends only tested and trusted gear.]</p>
-  <p>Every product on this site is something I run or have tested at home. If it is on the list, there is an Amazon link behind it and an ASIN printed under the card, so you can always find the product even if a link rotates.</p>
-  <p class="disclosure-box">{DISCLOSURE}</p>
+  <p>I spent twenty-plus years in IT infrastructure. Army first, then civilian networks: VMware, Active Directory, OpenShift. The work is the same work anywhere — make it reliable, make it recoverable, make it boring.</p>
+  <p>This house is where it lands. Colorado, whole-home Home Assistant: lights, locks, sensors, thermostat, the woodshop on the same network. Every product on this list is something I run or have tested at home. If it is on the list, there is an Amazon link behind it and an ASIN printed under the card, so you can always find the product even if a link rotates.</p>
 </div></section>
 </main>'''
     page("about.html", "About Smart Home Gear — Tested & Trusted Picks",
