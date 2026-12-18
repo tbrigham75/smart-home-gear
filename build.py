@@ -328,6 +328,7 @@ def build_about():
 <section class="section prose"><div class="wrap">
   <h2 class="section-title">About me</h2>
   <p>I spent more than twenty years in IT infrastructure. I love to tinker, I'm always learning something new, and I have the patience to teach anyone.</p>
+  <p>I post what I'm building on LinkedIn. If you want to see how this house actually runs, follow along: <a href="https://www.linkedin.com/in/thomasbrigham" rel="noopener">linkedin.com/in/thomasbrigham</a></p>
   <h2 class="section-title">About this site</h2>
   <p>This house is where it all comes together: Home Assistant running the entire house, including the lights, locks, sensors, and thermostat.</p>
   <p>Every product here is something I run or have tested at home. Each one links to Amazon.</p>
