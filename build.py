@@ -327,7 +327,7 @@ def build_about():
 </div></section>
 <section class="section prose"><div class="wrap">
   <h2 class="section-title">About me</h2>
-  <p>I spent more than twenty years in IT infrastructure. I love to tinker, I'm always learning something new, and I have the patience to teach anyone. Most of what I know came from breaking something and then fixing it. Woodworking helps too — it taught me to check one thing at a time and find the real cause instead of forcing a fix. Same discipline any bad systems day demands.</p>
+  <p>I spent more than twenty years in IT infrastructure. I love to tinker, I'm always learning something new, and I have the patience to teach anyone. Most of what I know came from breaking something and then fixing it. Woodworking helps too — a joint that doesn't fit has a reason, and forcing it only makes it worse. You slow down, check one thing at a time, and find the real cause. That's how I troubleshoot systems too.</p>
   <p>I post what I'm building on LinkedIn, mostly tech. Follow along: <a href="https://www.linkedin.com/in/thomasbrigham" rel="noopener">linkedin.com/in/thomasbrigham</a></p>
   <h2 class="section-title">About this site</h2>
   <p>This house is where it all comes together: Home Assistant running the entire house, including the lights, locks, sensors, and thermostat.</p>
