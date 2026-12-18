@@ -272,15 +272,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
 .tick-hot { background: var(--secondary); }
 .section-sub { color: var(--text-2); margin-bottom: 30px; max-width: 720px; }
 
-/* trust strip */
-.trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: -26px; position: relative; z-index: 2; }
-.trust-item {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-  padding: 18px 20px; box-shadow: var(--shadow-sm);
-}
-.trust-item strong { display: block; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
-.trust-item span { font-size: 0.9rem; color: var(--text-3); }
-
 /* ================= 7. PRODUCT GRID & CARDS ================= */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 22px; }
 .card {
@@ -381,7 +372,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
   .hero-stats { gap: 26px; }
   .grid { grid-template-columns: 1fr; }
   .tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-  .trust { margin-top: -10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -231,13 +231,6 @@ def build_home():
     <p class="hero-disclosure">{DISCLOSURE}</p>
   </div>
 </section>
-<section class="section" style="padding:0 0 8px"><div class="wrap">
-  <div class="trust">
-    <div class="trust-item"><strong>Tested at home</strong><span>Every pick runs in a real house, not a lab bench.</span></div>
-    <div class="trust-item"><strong>ASIN printed on every card</strong><span>Links rotate; product IDs don't. You can always find it.</span></div>
-    <div class="trust-item"><strong>One tap to buy</strong><span>Direct product links on Amazon. No maze, no detours.</span></div>
-  </div>
-</div></section>
 <section class="section" id="featured">
   <div class="wrap">
     <h2 class="section-title"><span class="tick"></span>Featured Products</h2>
