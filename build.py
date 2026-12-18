@@ -323,12 +323,14 @@ def build_curated():
 def build_about():
     body = f'''<main>
 <section class="page-hero"><div class="wrap">
-  <h1>About This Site</h1>
-  <p class="page-sub">Who picks the gear, and why you should trust the list.</p>
+  <h1>About</h1>
 </div></section>
 <section class="section prose"><div class="wrap">
-  <p>I spent twenty-plus years in IT infrastructure. Army first, then civilian networks: VMware, Active Directory, OpenShift. The work is the same work anywhere — make it reliable, make it recoverable, make it boring.</p>
-  <p>This house is where it lands. Colorado, whole-home Home Assistant: lights, locks, sensors, thermostat, the woodshop on the same network. Every product on this list is something I run or have tested at home. If it is on the list, there is an Amazon link behind it — one click, straight to the product page.</p>
+  <h2 class="section-title">About me</h2>
+  <p>I spent more than twenty years in IT infrastructure. I love to tinker, I'm always learning something new, and I have the patience to teach anyone.</p>
+  <h2 class="section-title">About this site</h2>
+  <p>This house is where it all comes together: Home Assistant running the entire house, including the lights, locks, sensors, and thermostat.</p>
+  <p>Every product here is something I run or have tested at home. Each one links to Amazon.</p>
 </div></section>
 </main>'''
     page("about.html", "About Smart Home Gear — Tested & Trusted Picks",
