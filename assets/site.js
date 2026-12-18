@@ -5,7 +5,9 @@ document.querySelectorAll('.site-header nav a').forEach(function (a) {
 });
 
 // Theme picker: six palettes (3 light + 3 dark), persisted in localStorage.
-// Without a stored choice, the OS prefers-color-scheme setting drives the default.
+// Without a stored choice, the site default is light-indigo (fixed, for all
+// first-time visitors — matches the majority light-mode audience and Amazon's
+// own look). The CSS prefers-color-scheme block remains a no-JS fallback only.
 // NOTE: the storage-key variable must NOT be named KEY; the secret guard
 // rewrites string literals assigned to a variable named KEY into the
 // Associates tag (observed 2026-12-17). themeStore is safe.
@@ -25,11 +27,8 @@ document.querySelectorAll('.site-header nav a').forEach(function (a) {
     try { return migrate(localStorage.getItem(themeStore)); } catch (e) { return null; }
   }
   function save(t) { try { localStorage.setItem(themeStore, t); } catch (e) {} }
-  function osDefault() {
-    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
-      ? 'dark-indigo' : 'light-indigo';
-  }
-  function effective() { return stored() || osDefault(); }
+  var DEFAULT_THEME = 'light-indigo'; // fixed site default for first-time visitors
+  function effective() { return stored() || DEFAULT_THEME; }
   function apply(t) { root.setAttribute('data-theme', t); }
 
   function markActive() {
@@ -65,12 +64,7 @@ document.querySelectorAll('.site-header nav a').forEach(function (a) {
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
     });
-    // keep the active marker honest if the OS theme changes while nothing is stored
-    if (window.matchMedia) {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      var onChange = function () { if (!stored()) { apply(osDefault()); markActive(); } };
-      if (mq.addEventListener) mq.addEventListener('change', onChange);
-      else if (mq.addListener) mq.addListener(onChange);
-    }
+    // Default is fixed (light-indigo) while nothing is stored, so OS theme
+    // changes no longer alter first-visit appearance — nothing to keep honest.
   }
 })();

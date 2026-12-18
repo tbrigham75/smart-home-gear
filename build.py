@@ -151,7 +151,7 @@ def head(page_title, meta_desc, canonical_path, jsonld=None, og_image="", prefix
 <meta property="og:url" content="{canon}">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
-<script>(function(){{try{{var t=localStorage.getItem(String.fromCharCode(115,104,103,45,116,104,101,109,101));if(t){{t=(t==='light'?'light-indigo':(t==='dark'?'dark-indigo':t));document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var t=localStorage.getItem(String.fromCharCode(115,104,103,45,116,104,101,109,101));if(t){{t=(t==='light'?'light-indigo':(t==='dark'?'dark-indigo':t));}}else{{t='light-indigo';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{document.documentElement.setAttribute('data-theme','light-indigo');}}}})();</script>
 <link rel="stylesheet" href="{prefix}assets/style.css?v={STAMP}">
 </head>
 <body>'''
